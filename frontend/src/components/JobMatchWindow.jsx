@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { SparkleIcon } from './Icons'
 import './JobMatchWindow.css'
 
-const API_BASE = 'http://127.0.0.1:8000'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
 const MAX_CHARS = 12000
 
 const SUITABILITY_META = {
@@ -107,7 +107,7 @@ export default function JobMatchWindow({ onBackToChat }) {
       setResult(data)
     } catch (err) {
       setError(
-        err.message || "Couldn't reach the backend at http://127.0.0.1:8000/match-job."
+        err.message || `Couldn't reach the backend at ${API_BASE}/match-job.`
       )
     } finally {
       setIsLoading(false)

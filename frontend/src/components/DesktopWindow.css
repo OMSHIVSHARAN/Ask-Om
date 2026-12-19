@@ -35,7 +35,28 @@
   border-bottom: none;
 }
 
-/* Horizontal desktop traffic lights on the left */
+.desktop-window-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px;
+  background: rgba(34, 34, 38, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.desktop-window-titlebar.is-draggable {
+  cursor: grab;
+}
+
+.desktop-window-titlebar.is-dragging {
+  cursor: grabbing;
+}
+
+/* Horizontal window control dots on the left */
 .desktop-traffic-lights {
   display: flex;
   flex-direction: row;

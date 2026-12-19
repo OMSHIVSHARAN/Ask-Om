@@ -1,0 +1,134 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 6983 >>
+stream
+BT /F2 21.0 Tf 0.060 0.090 0.160 rg 44.0 748.0 Td (Om Shivsharan) Tj ET
+BT /F1 9.2 Tf 0.300 0.340 0.400 rg 44.0 724.0 Td (+91-7775020684  |  omshivsharan777@gmail.com  |  Pune, India) Tj ET
+BT /F1 8.6 Tf 0.110 0.310 0.720 rg 44.0 711.5 Td (GitHub: github.com/OMSHIVSHARAN  |  LinkedIn: linkedin.com/in/om-shivsharan  |  LeetCode: leetcode.com/u/WhileOmSleeps) Tj ET
+BT /F2 8.5 Tf 0.200 0.240 0.300 rg 44.0 699.0 Td (LeetCode Snapshot \(2026-12-19\): 186 solved \(52 Easy, 108 Medium, 26 Hard\) | Contest Rating: 1902.38 \(Top 4.68%\)) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 680.5 Td (SUMMARY) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 670.0 m 568.0 670.0 l S
+BT /F1 9.3 Tf 0.180 0.210 0.260 rg 44.0 662.0 Td (Computer Engineering student \(Class of 2027\) specializing in Data Structures & Algorithms, Full-Stack) Tj ET
+BT /F1 9.3 Tf 0.180 0.210 0.260 rg 44.0 649.2 Td (Development \(Django, FastAPI, React\), and AI/ML. Completed a Full Stack Developer Internship at) Tj ET
+BT /F1 9.3 Tf 0.180 0.210 0.260 rg 44.0 636.3 Td (BrainyBeam Technologies Pvt. Ltd. \(May 2025 - Jul 2025\) and actively builds structured LLM and ML-driven) Tj ET
+BT /F1 9.3 Tf 0.180 0.210 0.260 rg 44.0 623.5 Td (applications in Python.) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 604.7 Td (TECHNICAL SKILLS) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 594.2 m 568.0 594.2 l S
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 586.2 Td (Programming: Python \(Advanced\), C++, Java, JavaScript, TypeScript, SQL) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 573.7 Td (Backend & APIs: Django, FastAPI, Uvicorn, Pydantic v2, REST APIs, Server-Sent Events \(SSE\), MVC/MVT) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 561.2 Td (Frontend: React.js, Vite, HTML5, CSS3, Bootstrap) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 548.7 Td (AI / ML & LLM: Machine Learning, Pandas, NumPy, Matplotlib, TensorFlow, Keras, LSTM, Groq SDK, Prompt) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 536.2 Td (Engineering) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 523.7 Td (Databases: MySQL, SQLite, Supabase) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 511.2 Td (CS Fundamentals: DSA, OOP, DBMS, Operating Systems, System Design \(Basics\), Agile) Tj ET
+BT /F1 9.0 Tf 0.180 0.210 0.260 rg 44.0 498.7 Td (Tools & Platforms: Git, GitHub, GitHub Pages, Razorpay API, uv, pypdf, python-docx, pytest, Electron) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 480.2 Td (PROFESSIONAL EXPERIENCE) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 469.7 m 568.0 469.7 l S
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 461.7 Td (Full Stack Developer Intern  -  BrainyBeam Technologies Pvt. Ltd.) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 474.0 461.7 Td (May 2025 - Jul 2025) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 448.3 Td (- Engineered a full-featured E-Commerce web application in Django and MySQL serving 100+ product) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 435.9 Td (  entries, implementing user authentication with OTP-based email verification, shopping cart, and) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 423.5 Td (  order management.) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 411.2 Td (- Integrated Razorpay Payment Gateway for end-to-end checkout, reducing manual payment handling to) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 398.8 Td (  zero.) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 386.4 Td (- Designed and optimized relational database schemas in MySQL with indexing and normalization across) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 374.0 Td (  5+ tables.) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 361.6 Td (- Developed 10+ reusable Django MVT components \(Models, Views, Templates\), reducing code duplication) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 349.3 Td (  by ~30%.) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 336.9 Td (- Delivered responsive UI using Django templates and CSS across mobile and desktop.) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 318.5 Td (SELECTED PROJECTS) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 308.0 m 568.0 308.0 l S
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 300.0 Td (Ask-Om \(AI-Powered Interactive Portfolio\)) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 380.0 300.0 Td (Python, FastAPI, Pydantic, Groq, React) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 286.6 Td (- Built an AI portfolio assistant backed by structured JSON profiles, Pydantic v2 validation,) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 274.3 Td (  conversation memory, SSE streaming \(POST /chat/stream\), job description matching \(POST /match-job\),) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 261.9 Td (  and resume download \(GET /resume\).) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 249.5 Td (- Created an interactive macOS-style React + Vite desktop frontend with automated pytest coverage.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 237.1 Td (Crypto Racket) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 335.5 237.1 Td (Python, LSTM, React, TypeScript, Supabase, Vite) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 223.7 Td (- Developed an AI-powered cryptocurrency prediction platform improving trend prediction accuracy by) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 211.4 Td (  ~15% using LSTM neural networks \(crypto_model.pkl\) on real-time market data.) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 199.0 Td (- Designed modular architecture separating ML inference layer, REST API backend, and React +) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 186.6 Td (  TypeScript dashboards with live price charts, leaderboard, and learning module.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 174.2 Td (AI Resume Screening) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 340.4 174.2 Td (Python, Groq API, Pydantic, pypdf, python-docx) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 160.9 Td (- Built a resume-job description matcher that parses PDF/DOCX resumes, extracts structured) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 148.5 Td (  qualifications with Pydantic schemas, and computes a match score with matching/missing skill) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 136.1 Td (  reasoning.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 123.7 Td (E-Commerce Web Application \(ecom_internship\)) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 380.0 123.7 Td (Django, Python, MySQL/SQLite, Razorpay) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 110.3 Td (- Built full e-commerce workflows: registration/login with OTP email verification, catalog/search,) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 98.0 Td (  cart, Razorpay checkout, order tracking, and admin panel across 100+ products and 5+ normalized) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 85.6 Td (  tables.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 73.2 Td (Sales Forecasting System) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 385.0 73.2 Td (Python, Pandas, NumPy, Matplotlib, ML) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 59.8 Td (- Engineered an ML sales prediction pipeline on 10,000+ historical records with seasonality, lag, and) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2741 >>
+stream
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 748.0 Td (  trend features and 5+ Matplotlib forecasting visualizations.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 735.6 Td (Other Public Repositories) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 414.6 735.6 Td (GitHub: github.com/OMSHIVSHARAN) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 722.2 Td (- Not-Hot-Dog Detector \(JS + Hugging Face API, live on GitHub Pages\); Anime VS Code Companion) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 709.9 Td (  \(TypeScript, React, Electron, WebSocket\); LeetCode-Solutions \(C++/Java via LeetHub v2\); AI-Engineer) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 697.5 Td (  & ML-DL-Journey \(learning logs\).) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 679.1 Td (HACKATHONS & COMPETITIONS) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 668.6 m 568.0 668.6 l S
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 660.6 Td (Smart India Hackathon \(SIH\)) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 498.7 660.6 Td (National Level) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 647.2 Td (- Collaborated in a cross-functional team to design and prototype an innovative tech solution under) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 634.8 Td (  24-hour sprint conditions.) Tj ET
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 622.5 Td (Codelite Hackathon) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 523.5 622.5 Td (Hackathon) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 609.1 Td (- Delivered a functional prototype under strict time constraints, solving algorithmic and full-stack) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 596.7 Td (  challenges.) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 578.3 Td (CERTIFICATIONS) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 567.8 m 568.0 567.8 l S
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 559.8 Td (- Code Unnati - Foundation Program in Python, AI & SAP Chatbot \(SAP CSR Initiative / Edunet) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 547.5 Td (  Foundation\)) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 535.1 Td (- Designing Data Models & Transforming Data in SAP Analytics Cloud \(SAP\)) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 522.7 Td (- Designing Stories in SAP Analytics Cloud \(SAP\)) Tj ET
+BT /F1 9.1 Tf 0.180 0.210 0.260 rg 52.0 510.3 Td (- Deloitte Australia - Data Analytics Job Simulation \(Deloitte\)) Tj ET
+BT /F2 10.2 Tf 0.110 0.310 0.720 rg 44.0 492.0 Td (EDUCATION) Tj ET
+0.11 0.31 0.72 RG 1.0 w 44.0 481.5 m 568.0 481.5 l S
+BT /F2 9.7 Tf 0.08 0.10 0.14 rg 44.0 473.5 Td (B.E. Computer Engineering) Tj ET
+BT /F1 9.1 Tf 0.36 0.40 0.46 rg 474.0 473.5 Td (Aug 2023 - May 2027) Tj ET
+BT /F1 9.2 Tf 0.240 0.280 0.340 rg 44.0 460.1 Td (PDEA's College of Engineering \(COEM\), Manjari, Pune  |  Savitribai Phule Pune University \(SPPU\)) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000007301 00000 n 
+0000007437 00000 n 
+0000010230 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+10366
+%%EOF

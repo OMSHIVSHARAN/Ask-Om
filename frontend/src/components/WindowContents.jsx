@@ -332,7 +332,7 @@ export function ContactWindowContent({ onAskOm }) {
     <div className="win-panel win-terminal">
       <div className="win-term-lines">
         <div className="win-term-line">
-          <span className="win-term-prompt">om@macbook-pro ~ %</span>{' '}
+          <span className="win-term-prompt">om@portfolio ~ %</span>{' '}
           <span className="win-term-cmd">whoami</span>
         </div>
         <div className="win-term-out">
@@ -342,7 +342,7 @@ export function ContactWindowContent({ onAskOm }) {
         </div>
 
         <div className="win-term-line">
-          <span className="win-term-prompt">om@macbook-pro ~ %</span>{' '}
+          <span className="win-term-prompt">om@portfolio ~ %</span>{' '}
           <span className="win-term-cmd">cat contact.json</span>
         </div>
         <div className="win-term-out win-term-json">
@@ -354,7 +354,7 @@ export function ContactWindowContent({ onAskOm }) {
         </div>
 
         <div className="win-term-line">
-          <span className="win-term-prompt">om@macbook-pro ~ %</span>{' '}
+          <span className="win-term-prompt">om@portfolio ~ %</span>{' '}
           <span className="win-term-cmd">./links.sh</span>
         </div>
         <div className="win-term-links">
@@ -372,7 +372,7 @@ export function ContactWindowContent({ onAskOm }) {
         </div>
 
         <div className="win-term-line">
-          <span className="win-term-prompt">om@macbook-pro ~ %</span>{' '}
+          <span className="win-term-prompt">om@portfolio ~ %</span>{' '}
           <span className="win-term-cursor" aria-hidden="true" />
         </div>
       </div>

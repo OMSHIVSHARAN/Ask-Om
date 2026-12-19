@@ -1,27 +1,201 @@
 {
   "name": "Om Shivsharan",
-  "headline": "Computer Engineering Student and AI Engineer",
+  "headline": "Computer Engineering Student | Full-Stack Developer (Django & React) | Aspiring SDE & AI/ML Engineer",
+  "location": "Pune, India",
+  "contact": {
+    "email": "omshivsharan777@gmail.com",
+    "phone": "+91-7775020684"
+  },
+  "career_interests": [
+    "Software Development Engineer (SDE) roles",
+    "AI/ML and LLM Engineering roles",
+    "Full-Stack Web Development (Python, Django/FastAPI, React)"
+  ],
+  "summary": "Computer Engineering student (Class of 2027) at PDEA's College of Engineering (COEM), Pune (Savitribai Phule Pune University), specializing in Data Structures & Algorithms, Full-Stack Development (Django, FastAPI, React), and AI/ML. Completed a Full Stack Developer Internship at BrainyBeam Technologies Pvt. Ltd. (May 2025 – Jul 2025) and has solved 186 LeetCode problems (52 Easy, 108 Medium, 26 Hard) as of the 2026-12-19 snapshot.",
   "education": {
-    "degree": "B.E. Computer Engineering",
-    "college": "PDEA's College of Engineering, Manjari",
-    "university": "Savitribai Phule Pune University",
+    "degree": "B.E.",
+    "branch": "Computer Engineering",
+    "college": "PDEA's College of Engineering (COEM), Manjari, Pune",
+    "university": "Savitribai Phule Pune University (SPPU)",
+    "start_date": "Aug 2023",
     "graduation_year": 2027,
-    "cgpa": "TODO"
+    "expected_graduation": "May 2027",
+    "status": "Currently pursuing",
+    "cgpa": null,
+    "cgpa_note": "Not provided."
   },
   "skills": {
-    "programming": [],
-    "frontend": [],
-    "backend": [],
-    "database": [],
-    "ai_ml": []
+    "programming": [
+      {
+        "name": "Python",
+        "proficiency": "Advanced",
+        "source": "Supplied resume PDF (explicitly listed as Advanced) and multiple GitHub repos"
+      },
+      {
+        "name": "C++",
+        "proficiency": "Not specified",
+        "source": "Supplied resume PDF and LeetCode-Solutions GitHub repo"
+      },
+      {
+        "name": "Java",
+        "proficiency": "Not specified",
+        "source": "Supplied resume PDF summary, LeetCode profile bio, and LeetCode-Solutions"
+      },
+      {
+        "name": "JavaScript",
+        "proficiency": "Not specified",
+        "source": "Supplied resume PDF and GitHub repos"
+      },
+      {
+        "name": "TypeScript",
+        "proficiency": "Not specified",
+        "source": "Supplied resume PDF and GitHub repos (Crypto Racket, expense-tracker, anime-vscode-companion)"
+      },
+      {
+        "name": "SQL",
+        "proficiency": "Not specified",
+        "source": "Supplied resume PDF"
+      }
+    ],
+    "ai_ml": [
+      { "name": "Machine Learning", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Data Analysis", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Pandas", "proficiency": "Not specified", "source": "Supplied resume PDF and ML-DL-Journey README" },
+      { "name": "NumPy", "proficiency": "Not specified", "source": "Supplied resume PDF and ML-DL-Journey README" },
+      { "name": "Matplotlib", "proficiency": "Not specified", "source": "Supplied resume PDF and ML-DL-Journey README" },
+      { "name": "TensorFlow", "proficiency": "Not specified", "source": "Supplied resume PDF and ML-DL-Journey README" },
+      { "name": "Keras", "proficiency": "Not specified", "source": "ML-DL-Journey README (practice repo)" },
+      { "name": "LSTM", "proficiency": "Not specified", "source": "Supplied resume PDF (Crypto Racket project)" },
+      { "name": "Groq SDK / LLM API Integration", "proficiency": "Not specified", "source": "Ask-Om, AI-Resume-Screening, and AI-Engineer repos" },
+      { "name": "Prompt Engineering", "proficiency": "Not specified", "source": "AI-Engineer learning log and Ask-Om repo" },
+      { "name": "Structured LLM Outputs (Pydantic + JSON)", "proficiency": "Not specified", "source": "AI-Resume-Screening and AI-Engineer repos" },
+      { "name": "ReAct Agent & Tool Calling (learning log)", "proficiency": "Beginner", "source": "AI-Engineer learning log README (documented topic, not claimed as production experience)" },
+      { "name": "Hugging Face Inference API", "proficiency": "Not specified", "source": "Not-Hot-Dog GitHub repo" }
+    ],
+    "backend": [
+      { "name": "Django", "proficiency": "Not specified", "source": "Supplied resume PDF and ecom_internship repo" },
+      { "name": "FastAPI", "proficiency": "Not specified", "source": "Ask-Om repository" },
+      { "name": "Uvicorn", "proficiency": "Not specified", "source": "Ask-Om repository" },
+      { "name": "Pydantic v2", "proficiency": "Not specified", "source": "Ask-Om and AI-Resume-Screening repos" },
+      { "name": "REST APIs", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Server-Sent Events (SSE)", "proficiency": "Not specified", "source": "Ask-Om repository (/chat/stream endpoint)" },
+      { "name": "MVC / MVT Architecture", "proficiency": "Not specified", "source": "Supplied resume PDF" }
+    ],
+    "frontend": [
+      { "name": "React.js", "proficiency": "Not specified", "source": "Supplied resume PDF and multiple GitHub repos" },
+      { "name": "Vite", "proficiency": "Not specified", "source": "Supplied resume PDF, Ask-Om, expense-tracker, react-todo-list" },
+      { "name": "HTML5", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "CSS3", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Bootstrap", "proficiency": "Not specified", "source": "ecom_internship README" }
+    ],
+    "database": [
+      { "name": "MySQL", "proficiency": "Not specified", "source": "Supplied resume PDF (BrainyBeam internship & E-Commerce project)" },
+      { "name": "SQLite", "proficiency": "Not specified", "source": "ecom_internship README (default database)" },
+      { "name": "Supabase", "proficiency": "Not specified", "source": "Supplied resume PDF (Crypto Racket project)" }
+    ],
+    "developer_tools": [
+      { "name": "Git", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "GitHub", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Razorpay API", "proficiency": "Not specified", "source": "Supplied resume PDF and ecom_internship README" },
+      { "name": "python-dotenv", "proficiency": "Not specified", "source": "Ask-Om and AI-Resume-Screening repos" },
+      { "name": "uv", "proficiency": "Not specified", "source": "Ask-Om and AI-Resume-Screening READMEs" },
+      { "name": "pypdf", "proficiency": "Not specified", "source": "AI-Resume-Screening README" },
+      { "name": "python-docx", "proficiency": "Not specified", "source": "AI-Resume-Screening README" },
+      { "name": "pytest", "proficiency": "Not specified", "source": "Ask-Om test suite" },
+      { "name": "Electron", "proficiency": "Not specified", "source": "anime-vscode-companion README" }
+    ],
+    "cloud_deployment": [
+      { "name": "GitHub Pages", "proficiency": "Not specified", "source": "Not-Hot-Dog live demo URL (https://OMSHIVSHARAN.github.io/Not-Hot-Dog/)" }
+    ],
+    "cs_fundamentals": [
+      { "name": "Data Structures & Algorithms (DSA)", "proficiency": "Not specified", "source": "Supplied resume PDF and LeetCode profile" },
+      { "name": "Object-Oriented Programming (OOP)", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "DBMS", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "Operating Systems", "proficiency": "Not specified", "source": "Supplied resume PDF" },
+      { "name": "System Design", "proficiency": "Beginner", "source": "Supplied resume PDF explicitly labels it 'System Design (Basics)'" },
+      { "name": "Agile", "proficiency": "Not specified", "source": "Supplied resume PDF" }
+    ]
   },
-  "projects": [],
-  "experience": [],
-  "achievements": [],
-  "certifications": [],
+  "unverified_or_absent_topics": [
+    "Kubernetes (no verified experience)",
+    "Docker (no verified experience)",
+    "RAG / Retrieval-Augmented Generation / vector databases (not implemented in Ask-Om; Ask-Om uses structured JSON context injection instead)",
+    "Final-year project details (not provided in resume or public profiles)",
+    "CGPA / GPA (not provided in resume or public profiles)",
+    "AWS / GCP / Azure cloud certifications or production deployments (not provided)"
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Developer Intern",
+      "organization": "BrainyBeam Technologies Pvt. Ltd.",
+      "employment_type": "Internship",
+      "start_date": "May 2025",
+      "end_date": "Jul 2025",
+      "responsibilities": [
+        "Engineered a full-featured E-Commerce web application in Django and MySQL serving 100+ product entries, with user authentication, OTP-based email verification, shopping cart, and order management.",
+        "Integrated Razorpay Payment Gateway for end-to-end secure checkout.",
+        "Designed and optimized relational database schemas in MySQL with indexing and normalization across 5+ tables.",
+        "Developed 10+ reusable Django MVT components (Models, Views, Templates) following clean architecture principles.",
+        "Delivered responsive UI using Django templates and CSS across mobile and desktop."
+      ],
+      "verified_accomplishments": [
+        "Resume-reported: Reduced manual payment handling to zero via Razorpay Payment Gateway integration.",
+        "Resume-reported: Reduced code duplication by ~30% using 10+ reusable Django MVT components.",
+        "Resume-reported: Improved query performance via indexing and schema normalization across 5+ MySQL tables."
+      ],
+      "source": "Supplied resume PDF"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Smart India Hackathon (SIH)",
+      "level": "National Level",
+      "description": "Collaborated in a cross-functional team to design and prototype an innovative tech solution under 24-hour sprint conditions, competing against thousands of teams nationwide.",
+      "source": "Supplied resume PDF"
+    },
+    {
+      "title": "Codelite Hackathon",
+      "level": "Hackathon",
+      "description": "Delivered a functional prototype within strict time constraints, solving algorithmic challenges and demonstrating full-stack problem-solving under competitive pressure.",
+      "source": "Supplied resume PDF"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Code Unnati – Foundation Program in Python, AI & SAP Chatbot",
+      "issuer": "SAP CSR Initiative / Edunet Foundation",
+      "date": null,
+      "details": "Hands-on training covering Python, data analysis, ML basics, and SAP Conversational AI chatbot development.",
+      "source": "Supplied resume PDF"
+    },
+    {
+      "name": "Designing Data Models & Transforming Data in SAP Analytics Cloud",
+      "issuer": "SAP",
+      "date": null,
+      "details": null,
+      "source": "Supplied resume PDF"
+    },
+    {
+      "name": "Designing Stories in SAP Analytics Cloud",
+      "issuer": "SAP",
+      "date": null,
+      "details": null,
+      "source": "Supplied resume PDF"
+    },
+    {
+      "name": "Deloitte Australia – Data Analytics Job Simulation",
+      "issuer": "Deloitte",
+      "date": null,
+      "details": null,
+      "source": "Supplied resume PDF"
+    }
+  ],
   "social_links": {
-    "github": "",
-    "linkedin": "",
-    "portfolio": ""
-  }
+    "github": "https://github.com/OMSHIVSHARAN",
+    "linkedin": "https://www.linkedin.com/in/om-shivsharan/",
+    "leetcode": "https://leetcode.com/u/WhileOmSleeps/",
+    "portfolio": null
+  },
+  "resume_file": "data/Om_Shivsharan_Resume.pdf",
+  "last_updated": "2026-12-19"
 }

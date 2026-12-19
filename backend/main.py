@@ -1,22 +1,34 @@
 """Ask-Om FastAPI backend and terminal chat CLI."""
 
 import os
+from typing import AsyncGenerator
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Path
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, StreamingResponse
 from groq import Groq
 
-from backend.candidate import load_candidate
-from backend.models import ChatRequest, ChatResponse
+from backend.candidate import get_resume_path, load_knowledge_base
+from backend.matcher import match_job_description
+from backend.memory import conversation_store
+from backend.models import (
+    CONVERSATION_ID_PATTERN,
+    ChatRequest,
+    ChatResponse,
+    JobMatchRequest,
+    JobMatchResponse,
+)
 from backend.prompts import build_system_prompt
 
 load_dotenv()
 
+MODEL_NAME = "openai/gpt-oss-120b"
+
 app = FastAPI(
     title="Ask-Om API",
-    description="AI representative of Om Shivsharan",
-    version="0.2.0",
+    description="Interactive portfolio assistant for Om Shivsharan",
+    version="0.3.0",
 )
 
 app.add_middleware(
@@ -27,11 +39,12 @@ app.add_middleware(
     ],
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Conversation-Id"],
 )
 
 
 def get_groq_client() -> Groq:
-    """Return a Groq client; raise HTTPException if key is missing."""
+    """Return a Groq client; raise HTTPException if API key is missing."""
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key or api_key == "YOUR_GROQ_API_KEY":
         raise HTTPException(
@@ -41,39 +54,167 @@ def get_groq_client() -> Groq:
     return Groq(api_key=api_key)
 
 
+def _build_chat_messages(
+    system_prompt: str,
+    history: list[dict[str, str]],
+    user_message: str,
+) -> list[dict[str, str]]:
+    """Assemble LLM messages with grounded system prompt + prior turns + latest query."""
+    return [
+        {"role": "system", "content": system_prompt},
+        *history,
+        {"role": "user", "content": user_message},
+    ]
+
+
 @app.get("/")
-def health_check() -> dict:
+def health_check() -> dict[str, str]:
     return {"status": "ok", "service": "Ask-Om API"}
+
+
+@app.get("/resume")
+def download_resume() -> FileResponse:
+    """Serve the downloadable resume PDF."""
+    resume_path = get_resume_path()
+    if not resume_path.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Resume PDF file is not available.",
+        )
+    return FileResponse(
+        path=resume_path,
+        media_type="application/pdf",
+        filename="Om_Shivsharan_Resume.pdf",
+    )
+
+
+@app.delete("/conversations/{conversation_id}")
+def clear_conversation(
+    conversation_id: str = Path(..., min_length=1, max_length=64),
+) -> dict[str, object]:
+    """Clear stored history for a specific conversation ID."""
+    if not CONVERSATION_ID_PATTERN.match(conversation_id):
+        raise HTTPException(status_code=422, detail="Invalid conversation_id format.")
+    cleared = conversation_store.clear(conversation_id)
+    return {"conversation_id": conversation_id, "cleared": cleared}
 
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
     try:
-        candidate = load_candidate()
-    except (FileNotFoundError, ValueError) as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        knowledge_base = load_knowledge_base()
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
 
-    system_prompt = build_system_prompt(candidate)
+    conversation_id = conversation_store.resolve_id(request.conversation_id)
+    history = conversation_store.get_history(conversation_id)
+    system_prompt = build_system_prompt(knowledge_base)
+    messages = _build_chat_messages(system_prompt, history, request.message)
     client = get_groq_client()
 
     try:
         completion = client.chat.completions.create(
-            model="openai/gpt-oss-120b",
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": request.message},
-            ],
+            model=MODEL_NAME,
+            messages=messages,
             temperature=0.3,
             max_tokens=1024,
         )
-    except Exception:
+    except Exception as exc:
         raise HTTPException(
             status_code=502,
             detail="Failed to get a response from the AI service.",
+        ) from exc
+
+    reply = completion.choices[0].message.content or ""
+    conversation_store.append_turn(conversation_id, request.message, reply)
+    return ChatResponse(response=reply, conversation_id=conversation_id)
+
+
+async def stream_chat_response(
+    message: str,
+    system_prompt: str,
+    client: Groq,
+    conversation_id: str | None = None,
+    history: list[dict[str, str]] | None = None,
+) -> AsyncGenerator[str, None]:
+    """Yield Server-Sent Events chunks and persist the turn only on clean completion."""
+    messages = _build_chat_messages(system_prompt, history or [], message)
+    collected_tokens: list[str] = []
+
+    try:
+        stream = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=messages,
+            temperature=0.3,
+            max_tokens=1024,
+            stream=True,
         )
 
-    reply = completion.choices[0].message.content
-    return ChatResponse(response=reply)
+        for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                token = chunk.choices[0].delta.content
+                collected_tokens.append(token)
+                yield f"data: {token}\n\n"
+
+        if conversation_id and collected_tokens:
+            conversation_store.append_turn(
+                conversation_id,
+                message,
+                "".join(collected_tokens),
+            )
+
+        yield "data: [DONE]\n\n"
+
+    except Exception:
+        # Do not persist partial/failed responses into conversation memory.
+        yield "event: error\ndata: AI service error occurred during streaming.\n\n"
+
+
+@app.post("/chat/stream")
+async def chat_stream(request: ChatRequest) -> StreamingResponse:
+    """Streaming chat endpoint using Server-Sent Events (SSE) with conversation memory."""
+    try:
+        knowledge_base = load_knowledge_base()
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+    conversation_id = conversation_store.resolve_id(request.conversation_id)
+    history = conversation_store.get_history(conversation_id)
+    system_prompt = build_system_prompt(knowledge_base)
+    client = get_groq_client()
+
+    return StreamingResponse(
+        stream_chat_response(
+            request.message,
+            system_prompt,
+            client,
+            conversation_id=conversation_id,
+            history=history,
+        ),
+        media_type="text/event-stream",
+        headers={"X-Conversation-Id": conversation_id},
+    )
+
+
+@app.post("/match-job", response_model=JobMatchResponse)
+def match_job(request: JobMatchRequest) -> JobMatchResponse:
+    """Evaluate a pasted job description against Om's verified profile."""
+    try:
+        knowledge_base = load_knowledge_base()
+    except (FileNotFoundError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+    client = get_groq_client()
+
+    try:
+        return match_job_description(request.job_description, knowledge_base, client)
+    except ValueError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=502,
+            detail="Failed to analyze job description with the AI service.",
+        ) from exc
 
 
 def cli_chat() -> None:
@@ -85,13 +226,13 @@ def cli_chat() -> None:
         print("ERROR: Set a valid GROQ_API_KEY in your .env file.")
         sys.exit(1)
 
-    candidate = load_candidate()
-    system_prompt = build_system_prompt(candidate)
+    knowledge_base = load_knowledge_base()
+    system_prompt = build_system_prompt(knowledge_base)
     client = Groq(api_key=api_key)
-    messages: list[dict] = [{"role": "system", "content": system_prompt}]
+    conversation_id = conversation_store.create_id()
 
-    print(f"Ask Om — AI Representative of {candidate.name}")
-    print("Type 'quit' or 'exit' to end the conversation.\n")
+    print(f"Ask Om — Interactive Portfolio CLI ({knowledge_base.candidate.name})")
+    print("Type 'new' to start a fresh chat, or 'quit'/'exit' to stop.\n")
 
     while True:
         try:
@@ -105,19 +246,25 @@ def cli_chat() -> None:
         if user_input.lower() in ("quit", "exit"):
             print("Goodbye!")
             break
+        if user_input.lower() == "new":
+            conversation_store.clear(conversation_id)
+            conversation_id = conversation_store.create_id()
+            print("\nStarted a new conversation.\n")
+            continue
 
-        messages.append({"role": "user", "content": user_input})
+        history = conversation_store.get_history(conversation_id)
+        messages = _build_chat_messages(system_prompt, history, user_input)
 
         response = client.chat.completions.create(
-            model="openai/gpt-oss-120b",
+            model=MODEL_NAME,
             messages=messages,
             temperature=0.3,
             max_tokens=1024,
         )
 
-        reply = response.choices[0].message.content
-        messages.append({"role": "assistant", "content": reply})
-        print(f"\nAI: {reply}\n")
+        reply = response.choices[0].message.content or ""
+        conversation_store.append_turn(conversation_id, user_input, reply)
+        print(f"\nAsk Om: {reply}\n")
 
 
 if __name__ == "__main__":

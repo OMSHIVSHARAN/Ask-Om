@@ -1,0 +1,227 @@
+{
+  "last_updated": "2026-12-19",
+  "projects": [
+    {
+      "name": "Ask-Om",
+      "category": "AI/ML & Full-Stack Portfolio",
+      "status": "implemented",
+      "problem_statement": "Static resumes make it slow for recruiters to discover relevant skills, projects, and verified technical details.",
+      "description": "An AI-powered interactive desktop-style portfolio that allows recruiters to ask questions about Om Shivsharan through a grounded AI assistant backed by structured JSON profiles and Pydantic validation.",
+      "technologies": [
+        "Python 3.11",
+        "FastAPI",
+        "Uvicorn",
+        "Pydantic v2",
+        "Groq SDK",
+        "Server-Sent Events (SSE)",
+        "React 19",
+        "Vite",
+        "pytest",
+        "python-dotenv",
+        "uv"
+      ],
+      "architecture": "React + Vite desktop UI communicating with a FastAPI backend exposing GET /, POST /chat, POST /chat/stream (SSE), and GET /resume. Candidate facts live in structured JSON files under data/ (candidate, projects, GitHub snapshot, LeetCode snapshot, LinkedIn status), validated at load time by Pydantic v2 schemas and injected into a grounded system prompt for the Groq LLM (openai/gpt-oss-120b). Intentionally avoids a vector DB/RAG pipeline because the compact structured profile fits reliably in the prompt context.",
+      "contribution": "Solo project — designed and built the FastAPI backend, Pydantic validation models, grounded prompt system, streaming SSE endpoint, automated pytest test suite, structured knowledge base, and React desktop UI.",
+      "implementation_details": [
+        "Implemented structured multi-file JSON knowledge base with strict Pydantic v2 validation.",
+        "Implemented non-streaming POST /chat and real-time SSE streaming POST /chat/stream endpoints.",
+        "Added grounded system prompt rules distinguishing verified facts, resume-reported metrics, dated snapshots, learning repos, and unavailable information.",
+        "Built interactive desktop UI with draggable windows, Dock, desktop shortcuts, markdown rendering, and downloadable resume."
+      ],
+      "planned_features": [
+        "Production deployment (not yet deployed).",
+        "Optional live profile refresh or approved LinkedIn data ingestion."
+      ],
+      "verified_results": [
+        "Backend API, validation, grounding, and SSE streaming covered by automated pytest tests."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/Ask-Om",
+      "deployment_url": null,
+      "source": "Current repository and GitHub REST API snapshot (2026-12-19)"
+    },
+    {
+      "name": "Crypto Racket",
+      "category": "AI/ML & Full-Stack",
+      "status": "implemented",
+      "problem_statement": "Help users track cryptocurrency trends and interpret historical price movement alongside social signals.",
+      "description": "AI-powered cryptocurrency prediction platform featuring LSTM neural network trend forecasting, live price charts, a leaderboard, and a crypto learning module.",
+      "technologies": ["Python", "LSTM", "React", "TypeScript", "Supabase", "Vite", "REST API"],
+      "architecture": "Modular architecture separating the ML inference layer (crypto_model.pkl), REST API backend (referenced in GitHub repo backend.py), and React + TypeScript + Vite frontend connected to Supabase.",
+      "contribution": "Designed the modular architecture, trained/deployed the LSTM inference model, and built the interactive React + TypeScript dashboards.",
+      "implementation_details": [
+        "Integrated LSTM model artifact (crypto_model.pkl) for real-time inference combining historical price feeds and social trend analysis.",
+        "Built interactive dashboards with live price charts, competitive leaderboard, and a crypto learning module."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "Resume-reported: Improved trend prediction accuracy by ~15% using LSTM neural networks on real-time market data.",
+        "GitHub snapshot (2026-12-19): CryptoRacket repo has 2 stars and 1 fork (note: repo README only states 'Frontend of crypto racket project')."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/CryptoRacket",
+      "deployment_url": null,
+      "source": "Supplied resume PDF and GitHub REST API snapshot (2026-12-19); backend file also in https://github.com/OMSHIVSHARAN/backend.py"
+    },
+    {
+      "name": "AI Resume Screening",
+      "category": "AI/ML & LLM Engineering",
+      "status": "implemented",
+      "problem_statement": "Manual screening of resumes against job descriptions is time-consuming and inconsistent.",
+      "description": "AI-powered resume–job description (JD) matcher that extracts structured information from PDF/DOCX resumes and JDs, compares qualifications, and outputs a match score with supporting reasoning.",
+      "technologies": ["Python", "Groq API", "openai/gpt-oss-120b", "Pydantic", "pypdf", "python-docx", "python-dotenv", "uv"],
+      "architecture": "Document parsing pipeline (pypdf for PDF, python-docx for Word) feeding unstructured resume and JD text into Groq LLM calls constrained by Pydantic schemas for structured extraction and evaluation.",
+      "contribution": "Solo project documented in GitHub repository AI-Resume-Screening.",
+      "implementation_details": [
+        "Automated PDF and DOCX text extraction.",
+        "Structured LLM extraction of job requirements, skills, responsibilities, and education using Pydantic.",
+        "Generated match percentage, matching/missing skills breakdown, and human-review verdict."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "GitHub snapshot (2026-12-19): Public repository with 1 star."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/AI-Resume-Screening",
+      "deployment_url": null,
+      "source": "GitHub REST API & README snapshot (2026-12-19)"
+    },
+    {
+      "name": "E-Commerce Web Application",
+      "category": "Full-Stack Web Development",
+      "status": "implemented",
+      "problem_statement": "Provide a complete online shopping workflow with secure verification, checkout, and admin management.",
+      "description": "Django-based e-commerce web application built during the BrainyBeam Technologies internship featuring product catalog, search/categories, authentication with OTP email verification, shopping cart, Razorpay checkout, order management, and admin panel.",
+      "technologies": ["Python", "Django", "MySQL", "SQLite", "HTML5", "CSS3", "Bootstrap", "Razorpay API", "Git"],
+      "architecture": "Django MVT (Models, Views, Templates) architecture with relational database schema (SQLite default in repo README, configurable to MySQL/PostgreSQL; MySQL reported on resume for internship build) and Razorpay payment gateway integration.",
+      "contribution": "Built full-stack features, reusable Django MVT components, OTP verification, database schema design, and Razorpay checkout during the BrainyBeam Technologies internship (May 2025 – Jul 2025).",
+      "implementation_details": [
+        "Implemented user registration/login with OTP-based email verification.",
+        "Built product categories, search, add-to-cart, checkout, order tracking, and Django admin management.",
+        "Integrated Razorpay API for payment processing."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "Resume-reported: Served 100+ product entries across 5+ normalized MySQL tables with 20+ Git commits.",
+        "GitHub snapshot (2026-12-19): Public repository ecom_internship with 1 star."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/ecom_internship",
+      "deployment_url": null,
+      "source": "Supplied resume PDF and GitHub REST API & README snapshot (2026-12-19)"
+    },
+    {
+      "name": "Sales Forecasting System",
+      "category": "AI/ML & Data Analysis",
+      "status": "implemented",
+      "problem_statement": "Forecast future sales trends from historical records and communicate model insights clearly to stakeholders.",
+      "description": "ML-based sales prediction pipeline built on historical records using feature engineering, regression and time-series modeling, and Matplotlib visualizations.",
+      "technologies": ["Python", "Pandas", "NumPy", "Matplotlib", "Machine Learning"],
+      "architecture": "Data preprocessing and feature engineering pipeline extracting seasonality, lag, and trend signals, followed by iterative regression/time-series model tuning and visualization reporting.",
+      "contribution": "Engineered the ML pipeline, feature extraction, model tuning, and visualizations (resume-reported project; no standalone public repository URL verified).",
+      "implementation_details": [
+        "Processed 10,000+ historical sales records (resume-reported).",
+        "Extracted seasonality, lag, and trend features for regression and time-series models.",
+        "Produced 5+ Matplotlib visualizations showing forecasting insights and model performance."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "Resume-reported: Achieved measurable forecasting improvements by reducing prediction error through iterative model tuning (exact numeric metric not specified)."
+      ],
+      "github_url": null,
+      "deployment_url": null,
+      "source": "Supplied resume PDF (no separate GitHub repository matched)"
+    },
+    {
+      "name": "LeetCode DSA Tracker & Solutions",
+      "category": "DSA & Developer Productivity",
+      "status": "implemented",
+      "problem_statement": "Track daily Data Structures & Algorithms practice across difficulties and topics for technical interview preparation.",
+      "description": "Automated LeetCode solutions archive synced via LeetHub v2 alongside a personal progress tracker organized by difficulty and topic.",
+      "technologies": ["C++", "Java", "Python", "Data Structures & Algorithms", "LeetHub v2"],
+      "architecture": "GitHub repository automatically updated via LeetHub v2 on accepted LeetCode submissions, categorized by topic (Arrays, Strings, Hash Table, Binary Search, DP, Graphs, Union-Find, Segment Tree, etc.).",
+      "contribution": "Solo problem-solving repository maintained consistently.",
+      "implementation_details": [
+        "Tracks solutions across Easy, Medium, and Hard problems in C++ and Java.",
+        "Linked directly to public LeetCode profile WhileOmSleeps (186 solved as of 2026-12-19)."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "LeetCode GraphQL snapshot (2026-12-19): 186 total solved (52 Easy, 108 Medium, 26 Hard)."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/LeetCode-Solutions",
+      "deployment_url": null,
+      "source": "Supplied resume PDF, GitHub REST API snapshot, and LeetCode GraphQL snapshot (2026-12-19)"
+    },
+    {
+      "name": "Not-Hot-Dog Detector",
+      "category": "AI/ML Frontend",
+      "status": "implemented",
+      "problem_statement": "Build a lightweight browser-based image classifier inspired by the Silicon Valley TV show.",
+      "description": "Responsive web app where users upload an image and receive a Hot Dog / Not Hot Dog prediction with confidence score using the Hugging Face Inference API.",
+      "technologies": ["HTML", "CSS", "JavaScript", "Hugging Face Inference API", "GitHub Pages"],
+      "architecture": "Pure static frontend (no framework) hosted on GitHub Pages calling the Hugging Face Inference API for image classification.",
+      "contribution": "Solo frontend project.",
+      "implementation_details": [
+        "Image upload flow with predicted label and confidence score display.",
+        "Deployed publicly on GitHub Pages."
+      ],
+      "planned_features": [],
+      "verified_results": [
+        "Live demo URL documented in README: https://OMSHIVSHARAN.github.io/Not-Hot-Dog/."
+      ],
+      "github_url": "https://github.com/OMSHIVSHARAN/Not-Hot-Dog",
+      "deployment_url": "https://OMSHIVSHARAN.github.io/Not-Hot-Dog/",
+      "source": "GitHub REST API & README snapshot (2026-12-19)"
+    },
+    {
+      "name": "Anime VS Code Companion",
+      "category": "Desktop & Developer Tooling",
+      "status": "implemented",
+      "problem_statement": "Add an interactive coding companion that reacts in real time to VS Code events, builds, diagnostics, and commits.",
+      "description": "Unofficial fan desktop companion (featuring Nezuko Kamado) pairing a VS Code extension with an Electron + React + TypeScript overlay app over WebSocket, including XP/streak tracking, optional voice TTS, and AI coding chat.",
+      "technologies": ["TypeScript", "React", "Electron", "WebSocket", "VS Code Extension API", "OpenAI-compatible API", "Zustand"],
+      "architecture": "Two-part architecture: a VS Code extension monitoring diagnostics, terminal output, file saves, idle activity, and Git commits, communicating over WebSocket (port 47832) with an Electron + React companion app featuring persistent JSON state and Web Speech API TTS.",
+      "contribution": "Solo project documented in GitHub repository anime-vscode-companion.",
+      "implementation_details": [
+        "Real-time WebSocket bridge between VS Code extension and Electron overlay.",
+        "RPG XP & streak leveling system, multiple personalities, and optional AI chat."
+      ],
+      "planned_features": [],
+      "verified_results": [],
+      "github_url": "https://github.com/OMSHIVSHARAN/anime-vscode-companion",
+      "deployment_url": null,
+      "source": "GitHub REST API & README snapshot (2026-12-19)"
+    },
+    {
+      "name": "AI-Engineer (Learning Log)",
+      "category": "Learning / Practice Repository",
+      "status": "learning_log",
+      "problem_statement": "Document hands-on LLM engineering fundamentals step by step.",
+      "description": "Structured learning log with runnable Python scripts and notes covering LLM API calls, system roles and temperature, token usage, Pydantic + JSON structured output, prompt engineering, and ReAct agents / tool calling.",
+      "technologies": ["Python", "Groq API", "Pydantic", "python-dotenv"],
+      "architecture": "Numbered topic folders containing small standalone Python practice scripts (not a production application).",
+      "contribution": "Author of learning exercises and notes.",
+      "implementation_details": [
+        "Topics 01–06: First LLM API Call, System Role & Temperature, Tokens & Usage, Pydantic + JSON Mode, Prompt Engineering, ReAct Agent & Tool Calling."
+      ],
+      "planned_features": [],
+      "verified_results": [],
+      "github_url": "https://github.com/OMSHIVSHARAN/AI-Engineer",
+      "deployment_url": null,
+      "source": "GitHub REST API & README snapshot (2026-12-19)"
+    },
+    {
+      "name": "ML-DL-Journey",
+      "category": "Learning / Practice Repository",
+      "status": "learning_log",
+      "problem_statement": "Track personal practice in machine learning and deep learning.",
+      "description": "Hands-on Jupyter notebooks and mini-projects covering ML basics (regression, classification, clustering) and DL concepts (neural networks, CNNs, RNN/LSTMs, GANs).",
+      "technologies": ["Python", "Jupyter Notebook", "NumPy", "Pandas", "Matplotlib", "TensorFlow", "Keras"],
+      "architecture": "Organized into Machine-Learning/, Deep-Learning/, and utils/ directories (practice repository, not production experience).",
+      "contribution": "Solo learning repository.",
+      "implementation_details": [],
+      "planned_features": [],
+      "verified_results": [],
+      "github_url": "https://github.com/OMSHIVSHARAN/ML-DL-Journey",
+      "deployment_url": null,
+      "source": "GitHub REST API & README snapshot (2026-12-19)"
+    }
+  ]
+}

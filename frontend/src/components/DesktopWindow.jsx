@@ -58,7 +58,7 @@ const DesktopWindow = ({
   }
 
   const handleTitleBarMouseDown = (e) => {
-    if (e.button !== 0 || isMaximized) {
+    if (e.button !== 0 || isMaximized || e.target.closest('.desktop-traffic-lights')) {
       return
     }
     e.preventDefault()

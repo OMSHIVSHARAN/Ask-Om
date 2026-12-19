@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useImperativeHandle } from 'r
 import { PaperPlaneIcon, SparkleIcon } from './Icons'
 import './ChatWindow.css'
 
-const API_BASE = 'http://127.0.0.1:8000'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
 
 const DEFAULT_SUGGESTIONS = [
   "Tell me about Om's projects.",
@@ -156,7 +156,7 @@ const ChatWindow = ({
           ...prev,
           {
             role: 'assistant',
-            text: "Couldn't reach the backend at **http://127.0.0.1:8000/chat/stream**. Make sure the FastAPI server is running and try again.",
+            text: `Couldn't reach the backend at **${API_BASE}/chat/stream**. Make sure the FastAPI server is running and try again.`,
           },
         ])
       } finally {

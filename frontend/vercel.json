@@ -1,0 +1,11 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/((?!Om_Shivsharan_Resume\\.pdf|favicon\\.svg|icons\\.svg|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

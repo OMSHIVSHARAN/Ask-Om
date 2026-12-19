@@ -1,0 +1,11 @@
+{
+  "snapshot_date": "2026-12-19",
+  "data_freshness": "stored_snapshot",
+  "access_status": "not_publicly_accessible",
+  "profile_url": "https://www.linkedin.com/in/om-shivsharan/",
+  "headline": null,
+  "experience": [],
+  "education": [],
+  "certifications": [],
+  "notes": "LinkedIn profile was not publicly accessible without authentication during the 2026-12-19 audit, so no LinkedIn-exclusive data was scraped or assumed. Verified education, internship, and certifications in candidate.json come from the supplied resume PDF."
+}
