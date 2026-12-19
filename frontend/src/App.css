@@ -1,0 +1,11 @@
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 58% at 18% 24%, rgba(56, 189, 248, 0.35), transparent 65%),
+    radial-gradient(ellipse 72% 62% at 84% 78%, rgba(129, 140, 248, 0.38), transparent 65%),
+    radial-gradient(ellipse 56% 48% at 52% 48%, rgba(99, 102, 241, 0.28), transparent 70%),
+    linear-gradient(135deg, #0c1f5c 0%, #1d4ed8 28%, #312e81 58%, #0f172a 100%);
+}
