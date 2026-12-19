@@ -29,14 +29,14 @@
         "Built interactive desktop UI with draggable windows, Dock, desktop shortcuts, markdown rendering, and downloadable resume."
       ],
       "planned_features": [
-        "Production deployment (not yet deployed).",
         "Optional live profile refresh or approved LinkedIn data ingestion."
       ],
       "verified_results": [
-        "Backend API, validation, grounding, and SSE streaming covered by automated pytest tests."
+        "Backend API, validation, grounding, and SSE streaming covered by automated pytest tests.",
+        "Live frontend deployed on Vercel; backend API hosted on Render."
       ],
       "github_url": "https://github.com/OMSHIVSHARAN/Ask-Om",
-      "deployment_url": null,
+      "deployment_url": "https://ask-om1-emdyn7sck-omshivsharans-projects.vercel.app/",
       "source": "Current repository and GitHub REST API snapshot (2026-12-19)"
     },
     {

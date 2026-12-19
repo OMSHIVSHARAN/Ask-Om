@@ -44,6 +44,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://ask-om1-emdyn7sck-omshivsharans-projects.vercel.app",
         "https://ask-om1-qel95shsa-omshivsharans-projects.vercel.app",
         *extra_origins,
     ],

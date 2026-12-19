@@ -2,6 +2,8 @@
 
 Interactive AI-powered portfolio for **Om Shivsharan**. Recruiters can explore a desktop-style portfolio, ask follow-up questions in real time with conversation memory, paste a job description for an evidence-based role fit assessment, and download the resume PDF.
 
+**Live Demo:** https://ask-om1-emdyn7sck-omshivsharans-projects.vercel.app/
+
 ## Features
 
 - **Structured Knowledge Base:** Verified multi-file JSON profile under `data/` (`candidate.json`, `projects.json`, `github_data.json`, `leetcode_data.json`, `linkedin_data.json`) validated at load time with Pydantic v2.
