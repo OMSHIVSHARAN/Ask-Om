@@ -1,5 +1,6 @@
 """Ask-Om FastAPI backend and terminal chat CLI."""
 
+import logging
 import os
 from typing import AsyncGenerator
 
@@ -24,6 +25,7 @@ from backend.prompts import build_system_prompt
 load_dotenv()
 
 MODEL_NAME = "openai/gpt-oss-120b"
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Ask-Om API",
@@ -165,9 +167,15 @@ async def stream_chat_response(
 
         yield "data: [DONE]\n\n"
 
-    except Exception:
+    except Exception as exc:
         # Do not persist partial/failed responses into conversation memory.
-        yield "event: error\ndata: AI service error occurred during streaming.\n\n"
+        logger.exception("Streaming error from Groq API")
+        status_code = getattr(exc, "status_code", None)
+        if status_code in (413, 429):
+            error_msg = "The AI service rate or token limit was exceeded. Please try again shortly."
+        else:
+            error_msg = "AI service error occurred during streaming."
+        yield f"event: error\ndata: {error_msg}\n\n"
 
 
 @app.post("/chat/stream")

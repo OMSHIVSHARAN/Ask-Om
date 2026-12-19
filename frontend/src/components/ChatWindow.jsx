@@ -137,7 +137,9 @@ const ChatWindow = ({
                 return
               }
               if (isErrorEvent) {
-                throw new Error(payload || 'Streaming error')
+                const streamErr = new Error(payload || 'AI service error occurred during streaming.')
+                streamErr.isServerStreamError = true
+                throw streamErr
               }
               receivedToken = true
               appendAssistantToken(payload, gen)
@@ -152,11 +154,14 @@ const ChatWindow = ({
         if (err.name === 'AbortError' || requestGenRef.current !== gen) {
           return
         }
+        const message = err.isServerStreamError
+          ? err.message
+          : `Couldn't reach the backend at **${API_BASE}/chat/stream**. Make sure the FastAPI server is running and try again.`
         setMessages((prev) => [
           ...prev,
           {
             role: 'assistant',
-            text: `Couldn't reach the backend at **${API_BASE}/chat/stream**. Make sure the FastAPI server is running and try again.`,
+            text: message,
           },
         ])
       } finally {
