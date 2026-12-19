@@ -77,3 +77,17 @@ def test_kubernetes_hallucination(mock_get_client):
         phrase in answer
         for phrase in ["not", "no ", "don't", "does not", "unavailable"]
     )
+
+
+def test_cors_allows_vercel_deployment():
+    origin = "https://ask-om1-qel95shsa-omshivsharans-projects.vercel.app"
+    resp = client.options(
+        "/chat/stream",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type",
+        },
+    )
+    assert resp.status_code == 200
+    assert resp.headers.get("access-control-allow-origin") == origin

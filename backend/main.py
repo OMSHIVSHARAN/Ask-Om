@@ -33,14 +33,21 @@ app = FastAPI(
     version="0.3.0",
 )
 
+extra_origins = [
+    origin.strip()
+    for origin in os.getenv("ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://ask-om1-a47pknkqc-omshivsharans-projects.vercel.app/",
-        
+        "https://ask-om1-qel95shsa-omshivsharans-projects.vercel.app",
+        *extra_origins,
     ],
+    allow_origin_regex=r"^https://ask-om[a-z0-9-]*\.vercel\.app$",
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["X-Conversation-Id"],
